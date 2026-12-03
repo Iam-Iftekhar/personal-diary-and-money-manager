@@ -7,7 +7,7 @@ from sqlalchemy.engine import make_url
 
 from support import TEST_DATABASE_URL, alembic_config, ensure_database, table_names
 
-MIGRATION_DATABASE = "ifty_migration_test"
+MIGRATION_DATABASE = "pbuddy_migration_test"
 
 
 def _url() -> str:

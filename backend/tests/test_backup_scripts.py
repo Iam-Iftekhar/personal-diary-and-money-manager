@@ -44,10 +44,10 @@ def _scripts_can_run() -> bool:
             [
                 "podman",
                 "exec",
-                os.environ.get("PG_CONTAINER", "ifty-pg"),
+                os.environ.get("PG_CONTAINER", "pbuddy-pg"),
                 "pg_isready",
                 "-U",
-                os.environ.get("APP_DB_USER", "ifty"),
+                os.environ.get("APP_DB_USER", "pbuddy"),
             ],
             capture_output=True,
             timeout=15,
@@ -93,7 +93,7 @@ class BackupRun:
 @pytest.fixture(scope="module")
 def run(tmp_path_factory: pytest.TempPathFactory) -> Iterator[BackupRun]:
     tmp = tmp_path_factory.mktemp("backup-scripts")
-    source = f"ifty_backup_test_{uuid.uuid4().hex[:8]}"
+    source = f"pbuddy_backup_test_{uuid.uuid4().hex[:8]}"
     drill = f"{source}_drill"
     ensure_database(source)
     source_url = make_url(TEST_DATABASE_URL).set(database=source)
@@ -138,9 +138,9 @@ def run(tmp_path_factory: pytest.TempPathFactory) -> Iterator[BackupRun]:
     env.pop("BACKUP_AGE_RECIPIENT", None)
     env.update(
         APP_DB=source,
-        APP_DB_USER=source_url.username or "ifty",
+        APP_DB_USER=source_url.username or "pbuddy",
         PGPASSWORD=source_url.password or "",
-        PG_CONTAINER=os.environ.get("PG_CONTAINER", "ifty-pg"),
+        PG_CONTAINER=os.environ.get("PG_CONTAINER", "pbuddy-pg"),
         PG_HOST=source_url.host or "127.0.0.1",
         PG_PORT=str(source_url.port or 5432),
         DRILL_DB=drill,
@@ -206,7 +206,7 @@ def test_the_drill_restores_and_verifies(run: BackupRun) -> None:
 
 def test_a_second_run_is_refused_while_the_lock_is_held(run: BackupRun) -> None:
     # The timer and a manual run share one lock, so neither can race the other.
-    lock_path = run.backup_dir / ".ifty-backup.lock"
+    lock_path = run.backup_dir / ".pbuddy-backup.lock"
     with lock_path.open("a") as held:
         fcntl.flock(held.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
         backup = _run_script("backup.sh", env=run.env)

@@ -16,14 +16,14 @@ export function ThemeToggle({ theme, onToggle, className }: ThemeToggleProps) {
       onClick={onToggle}
       aria-label={theme === 'dark' ? 'Use light appearance' : 'Use dark appearance'}
       className={cn(
-        'flex h-9 w-9 items-center justify-center rounded-sm text-muted transition-colors hover:bg-sunk hover:text-ink',
+        'flex h-9 w-9 items-center justify-center rounded-full text-muted transition-colors duration-150 hover:bg-[var(--glass-strong)] hover:text-ink',
         className,
       )}
     >
       {theme === 'dark' ? (
-        <Sun size={17} strokeWidth={1.5} aria-hidden="true" />
+        <Sun size={18} strokeWidth={1.75} aria-hidden="true" />
       ) : (
-        <Moon size={17} strokeWidth={1.5} aria-hidden="true" />
+        <Moon size={18} strokeWidth={1.75} aria-hidden="true" />
       )}
     </button>
   )

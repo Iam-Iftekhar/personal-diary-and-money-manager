@@ -1,61 +1,101 @@
 /*
- * Palette. The brand accents (ochre/sage) are drawn for rules, marks and
- * fills; body-sized text on paper uses the deeper *-text variants so every
- * pair clears WCAG AA 4.5:1. scripts/check-contrast.mjs measures these values
- * from this file.
+ * P-BUDDY palette. A cool, quiet studio canvas with one confident indigo
+ * accent and a green for money coming in.
+ *
+ * Text tokens stay opaque hex because scripts/check-contrast.mjs reads this
+ * file and measures those pairs; the glass tokens below are translucent on
+ * purpose and are only used for fills, edges and shadows, never for text.
  */
 
 :root {
   color-scheme: light;
 
-  --paper: #f6f2ea;
-  --surface: #fcfaf5;
-  --sunk: #efe9dc;
+  /* Canvas and surfaces. */
+  --paper: #eef1f8;
+  --surface: #fdfdfe;
+  --sunk: #e3e9f4;
+  --canvas-glow:
+    radial-gradient(58% 52% at 8% -6%, #e1e7ff 0%, transparent 62%),
+    radial-gradient(44% 42% at 99% 0%, #d8f1e9 0%, transparent 60%),
+    radial-gradient(62% 56% at 60% 110%, #eae4ff 0%, transparent 66%);
 
-  --ink: #1c1b17;
-  --ink-soft: #3b3932;
-  --muted: #6f6a5f;
+  /* Type. */
+  --ink: #0d1526;
+  --ink-soft: #2f3b52;
+  --muted: #566074;
 
-  --rule: #e2dacb;
-  --rule-strong: #cfc4b0;
+  --rule: #d5dceb;
+  --rule-strong: #bcc7db;
   /* Control boundaries (inputs, secondary buttons) must clear 3:1. */
-  --field-line: #8c8272;
+  --field-line: #6f7b93;
 
-  --ochre: #a4663a;
-  --ochre-text: #95582d;
-  --ochre-soft: #f0e2d6;
+  /* Accents. */
+  --ochre: #4f46e5;
+  --ochre-text: #4338ca;
+  --ochre-soft: #e4e6fd;
 
-  --sage: #5f7a62;
-  --sage-text: #51694f;
+  --sage: #0c8b61;
+  --sage-text: #0a7553;
 
-  --teal: #1f5459;
-  --danger: #a33a32;
-  --focus: #95582d;
+  --teal: #0e6f80;
+  --danger: #b42318;
+  --focus: #4338ca;
+
+  /* Glass. Fills, edges, depth — never text. */
+  --glass: rgba(255, 255, 255, 0.6);
+  --glass-strong: rgba(255, 255, 255, 0.8);
+  --glass-line: rgba(255, 255, 255, 0.72);
+  --glass-edge: rgba(13, 21, 38, 0.07);
+  --glass-blur: 20px;
+  --shadow-card:
+    0 1px 0 rgba(255, 255, 255, 0.85) inset, 0 1px 2px rgba(13, 21, 38, 0.05),
+    0 18px 40px -26px rgba(13, 21, 38, 0.5);
+  --shadow-float:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 30px 70px -32px rgba(13, 21, 38, 0.45);
+  --shadow-bar: 0 1px 0 rgba(255, 255, 255, 0.8) inset;
+
+  --radius-control: 11px;
+  --radius-card: 16px;
+  --radius-panel: 22px;
 }
 
 [data-theme='dark'] {
   color-scheme: dark;
 
-  --paper: #131311;
-  --surface: #1b1b18;
-  --sunk: #0e0e0c;
+  --paper: #0b0f18;
+  --surface: #131a28;
+  --sunk: #070a11;
+  --canvas-glow:
+    radial-gradient(56% 50% at 6% -8%, rgba(99, 102, 241, 0.28) 0%, transparent 62%),
+    radial-gradient(44% 42% at 100% 0%, rgba(20, 184, 148, 0.18) 0%, transparent 60%),
+    radial-gradient(58% 52% at 55% 112%, rgba(129, 140, 248, 0.18) 0%, transparent 66%);
 
-  --ink: #ede7db;
-  --ink-soft: #cfc8ba;
-  --muted: #9a9488;
+  --ink: #eef1f8;
+  --ink-soft: #c4cddd;
+  --muted: #9aa4b6;
 
-  --rule: #2e2d28;
-  --rule-strong: #423f37;
-  --field-line: #6b665c;
+  --rule: #232b3c;
+  --rule-strong: #333d52;
+  --field-line: #6b7791;
 
-  --ochre: #c98a55;
-  --ochre-text: #c98a55;
-  --ochre-soft: #2a211a;
+  --ochre: #818cf8;
+  --ochre-text: #a5b4fc;
+  --ochre-soft: rgba(129, 140, 248, 0.16);
 
-  --sage: #8fa98f;
-  --sage-text: #8fa98f;
+  --sage: #34d399;
+  --sage-text: #6ee7b7;
 
-  --teal: #6fa9a8;
-  --danger: #d97064;
-  --focus: #c98a55;
+  --teal: #67e8f9;
+  --danger: #f97066;
+  --focus: #a5b4fc;
+
+  --glass: rgba(19, 26, 40, 0.58);
+  --glass-strong: rgba(24, 32, 48, 0.78);
+  --glass-line: rgba(255, 255, 255, 0.08);
+  --glass-edge: rgba(0, 0, 0, 0.45);
+  --shadow-card:
+    0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 24px 50px -30px rgba(0, 0, 0, 0.9);
+  --shadow-float:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 40px 80px -36px rgba(0, 0, 0, 0.95);
+  --shadow-bar: 0 1px 0 rgba(255, 255, 255, 0.05) inset;
 }

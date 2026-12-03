@@ -580,7 +580,7 @@ async def export_transactions(
         content=buffer.getvalue(),
         media_type="text/csv; charset=utf-8",
         headers={
-            "Content-Disposition": 'attachment; filename="ifty-transactions.csv"',
+            "Content-Disposition": 'attachment; filename="pbuddy-transactions.csv"',
             "Cache-Control": "no-store",
         },
     )

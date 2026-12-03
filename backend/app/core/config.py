@@ -25,7 +25,7 @@ class Settings(BaseSettings):
     )
 
     app_env: Literal["development", "test", "production"] = "development"
-    app_name: str = "Ifty"
+    app_name: str = "P-BUDDY"
     secret_key: SecretStr
     database_url: str = Field(description="postgresql+psycopg://user:pass@host:port/db")
     media_root: Path = Path("var/media")
@@ -46,8 +46,8 @@ class Settings(BaseSettings):
     export_link_ttl_seconds: int = 3600
     export_retention_hours: int = 24
 
-    session_cookie: str = "ifty_session"
-    csrf_cookie: str = "ifty_csrf"
+    session_cookie: str = "pbuddy_session"
+    csrf_cookie: str = "pbuddy_csrf"
     session_ttl_days: int = 14
     mfa_challenge_ttl_seconds: int = 300
     mfa_attempt_limit: int = 5
@@ -55,7 +55,7 @@ class Settings(BaseSettings):
     reset_token_ttl_minutes: int = 60
     login_failure_limit: int = 5
     login_failure_window_seconds: int = 900
-    mfa_issuer: str = "Ifty"
+    mfa_issuer: str = "P-BUDDY"
     # How often the in-process recurring scheduler runs. Zero disables it.
     recurring_tick_seconds: int = 300
 

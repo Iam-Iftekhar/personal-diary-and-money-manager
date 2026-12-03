@@ -309,7 +309,7 @@ export function LedgerPage() {
         </p>
       ) : null}
 
-      <section aria-labelledby="record" className="mt-6 border border-rule bg-surface/40 p-4 md:p-5">
+      <section aria-labelledby="record" className="mt-6 glass-card p-4 md:p-5">
         <h2 id="record" className="eyebrow">
           {view === 'transfer' ? 'Move money' : `Record ${view === 'income' ? 'income' : 'spending'}`}
         </h2>

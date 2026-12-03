@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # The restore runbook, executable.
 #
-#   ./scripts/restore.sh backend/var/backups/restore-point.json ifty_restored
+#   ./scripts/restore.sh backend/var/backups/restore-point.json pbuddy_restored
 #
 # Verifies the dump's checksum, creates the target database (a fresh one by
 # default), pg_restore into it, `alembic upgrade head` against it, unpacks media

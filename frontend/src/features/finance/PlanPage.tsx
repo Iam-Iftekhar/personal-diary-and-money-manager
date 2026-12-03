@@ -270,7 +270,7 @@ export function PlanPage() {
           </div>
 
           {panel === 'budget' ? (
-            <div className="mt-4 grid gap-4 border border-rule bg-surface/40 p-4 sm:grid-cols-2">
+            <div className="mt-4 grid gap-4 glass-card p-4 sm:grid-cols-2">
               <Select
                 label="Category"
                 value={budgetCategory}
@@ -344,7 +344,7 @@ export function PlanPage() {
           </div>
 
           {panel === 'bill' ? (
-            <div className="mt-4 grid gap-4 border border-rule bg-surface/40 p-4 sm:grid-cols-2">
+            <div className="mt-4 grid gap-4 glass-card p-4 sm:grid-cols-2">
               <Input
                 label="Name"
                 value={billName}
@@ -455,7 +455,7 @@ export function PlanPage() {
         </div>
 
         {panel === 'rule' ? (
-          <div className="mt-4 grid gap-4 border border-rule bg-surface/40 p-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-4 grid gap-4 glass-card p-4 sm:grid-cols-2 lg:grid-cols-4">
             <Select
               label="Kind"
               value={ruleKind}

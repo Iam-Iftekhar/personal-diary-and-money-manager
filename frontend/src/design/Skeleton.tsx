@@ -11,7 +11,7 @@ export function Skeleton({ lines = 1, className }: SkeletonProps) {
       {Array.from({ length: lines }, (_, index) => (
         <div
           key={index}
-          className="h-3 animate-pulse rounded-xs bg-sunk motion-reduce:animate-none"
+          className="skeleton-line h-2.5 rounded-full motion-reduce:animate-none"
           style={{ width: index === lines - 1 && lines > 1 ? '62%' : '100%' }}
         />
       ))}

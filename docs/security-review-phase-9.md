@@ -103,7 +103,7 @@ expected fields.
 - Real run against the development database: `backup.sh` (0.6 s), then
   `restore-drill.sh` (2.1 s, 20 tables, finance totals, 4 media files, passed),
   then the drill again with the dump moved away (exit 2, `status: failed`), then
-  `restore.sh` into `ifty_restore_check` with media unpacked (1.3 s, counts and
+  `restore.sh` into `pbuddy_restore_check` with media unpacked (1.3 s, counts and
   totals matched).
 - After the decimal-string and per-backup-manifest changes: a new restore point
   written and drilled (manifest totals `"49000.00"`, `"20000.00"`, `"0"`), an

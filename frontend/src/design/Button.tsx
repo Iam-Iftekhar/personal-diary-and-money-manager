@@ -6,16 +6,16 @@ export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger'
 export type ButtonSize = 'sm' | 'md'
 
 const VARIANTS: Record<ButtonVariant, string> = {
-  primary: 'bg-ink text-paper hover:bg-ink-soft active:bg-ink',
+  primary: 'btn-primary hover:brightness-[1.04] active:translate-y-px',
   secondary:
-    'border border-field-line bg-transparent text-ink hover:border-ink hover:bg-surface active:bg-sunk',
+    'glass-chip text-ink hover:border-rule-strong active:translate-y-px active:bg-sunk',
   ghost: 'bg-transparent text-ink-soft hover:bg-sunk hover:text-ink',
   danger:
-    'border border-danger/50 bg-transparent text-danger hover:border-danger hover:bg-danger/5',
+    'border border-danger/35 bg-transparent text-danger hover:border-danger hover:bg-danger/5',
 }
 
 const SIZES: Record<ButtonSize, string> = {
-  sm: 'h-8 gap-1.5 px-2.5 text-[13px]',
+  sm: 'h-8 gap-1.5 px-3 text-[13px]',
   md: 'h-10 gap-2 px-4 text-sm',
 }
 
@@ -38,15 +38,19 @@ export function Button({
     <button
       type={type}
       className={cn(
-        'inline-flex items-center justify-center rounded-sm font-medium tracking-[-0.01em] transition-colors duration-150',
-        'disabled:cursor-not-allowed disabled:opacity-40',
+        'inline-flex items-center justify-center rounded-full font-medium tracking-[-0.01em]',
+        'transition-all duration-150 disabled:cursor-not-allowed disabled:opacity-40',
         VARIANTS[variant],
         SIZES[size],
         className,
       )}
       {...rest}
     >
-      {icon ? <span aria-hidden="true">{icon}</span> : null}
+      {icon ? (
+        <span aria-hidden="true" className="flex shrink-0 items-center">
+          {icon}
+        </span>
+      ) : null}
       {children}
     </button>
   )

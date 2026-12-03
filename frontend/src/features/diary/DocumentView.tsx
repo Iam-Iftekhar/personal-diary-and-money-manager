@@ -158,7 +158,7 @@ function Block({ node }: { node: BlockNode }) {
       )
     case 'codeBlock':
       return (
-        <pre className="my-7 overflow-x-auto border border-rule bg-surface p-4 font-mono text-[13px] leading-relaxed text-ink-soft">
+        <pre className="my-7 overflow-x-auto glass-card p-4 font-mono text-[13px] leading-relaxed text-ink-soft">
           <code>{children.map((child) => child.text ?? '').join('')}</code>
         </pre>
       )

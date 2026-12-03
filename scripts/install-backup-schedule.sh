@@ -14,35 +14,55 @@ set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
 UNIT_DIR=${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user
-SERVICE=ifty-backup.service
-TIMER=ifty-backup.timer
+SERVICE=pbuddy-backup.service
+TIMER=pbuddy-backup.timer
+# Installed by the version of this script that ran before the rename. Both
+# --uninstall and --uninstall-legacy remove them, so a migrated install keeps
+# exactly one timer.
+LEGACY_SERVICE=ifty-backup.service
+LEGACY_TIMER=ifty-backup.timer
 user=${USER:-$(id -un)}
 
 usage() {
   cat >&2 <<'USAGE'
-usage: install-backup-schedule.sh [--no-start | --uninstall]
+usage: install-backup-schedule.sh [--no-start | --uninstall | --uninstall-legacy]
 
-  --no-start   install and enable the timer without running a backup now
-  --uninstall  stop, disable and remove the units
+  --no-start           install and enable the timer without running a backup now
+  --uninstall          stop, disable and remove the units
+  --uninstall-legacy   remove only the units installed under the old names
 USAGE
   exit 2
 }
 
 start_now=true
 uninstall=false
+uninstall_legacy=false
 for arg in "$@"; do
   case "$arg" in
     --no-start) start_now=false ;;
     --uninstall) uninstall=true ;;
+    --uninstall-legacy) uninstall_legacy=true ;;
     -h|--help) usage ;;
     *) die "unknown option $arg" ;;
   esac
 done
 
-if [ "$uninstall" = true ]; then
+remove_units() { # $1 service file, $2 timer file
   # Removal must work even when no user manager is reachable any more.
-  systemctl --user disable --now "$TIMER" 2>/dev/null || true
-  rm -f "$UNIT_DIR/$SERVICE" "$UNIT_DIR/$TIMER"
+  systemctl --user disable --now "$2" 2>/dev/null || true
+  rm -f "$UNIT_DIR/$1" "$UNIT_DIR/$2"
+}
+
+if [ "$uninstall_legacy" = true ]; then
+  remove_units "$LEGACY_SERVICE" "$LEGACY_TIMER"
+  systemctl --user daemon-reload 2>/dev/null || true
+  log "removed the old backup timer ($LEGACY_TIMER)"
+  exit 0
+fi
+
+if [ "$uninstall" = true ]; then
+  remove_units "$SERVICE" "$TIMER"
+  remove_units "$LEGACY_SERVICE" "$LEGACY_TIMER"
   systemctl --user daemon-reload 2>/dev/null || true
   log "backup timer removed"
   exit 0
@@ -54,7 +74,7 @@ systemctl --user show-environment >/dev/null 2>&1 ||
 mkdir -p "$UNIT_DIR"
 cat >"$UNIT_DIR/$SERVICE" <<UNIT
 [Unit]
-Description=Ifty backup and restore drill
+Description=P-BUDDY backup and restore drill
 After=network-online.target
 Wants=network-online.target
 
@@ -67,7 +87,7 @@ UNIT
 
 cat >"$UNIT_DIR/$TIMER" <<UNIT
 [Unit]
-Description=Daily Ifty backup and restore drill
+Description=Daily P-BUDDY backup and restore drill
 
 [Timer]
 OnCalendar=*-*-* 02:15:00

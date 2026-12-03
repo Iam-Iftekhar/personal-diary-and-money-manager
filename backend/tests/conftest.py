@@ -15,8 +15,8 @@ from typing import Any
 os.environ["APP_ENV"] = "test"
 os.environ["SECRET_KEY"] = "test-only-secret-key-0123456789abcdef0123456789"
 os.environ["DATABASE_URL"] = os.environ.get(
-    "IFTY_TEST_DATABASE_URL",
-    "postgresql+psycopg://ifty:ifty_dev_password@127.0.0.1:5433/ifty_test",
+    "PBUDDY_TEST_DATABASE_URL",
+    "postgresql+psycopg://pbuddy:pbuddy_dev_password@127.0.0.1:5433/pbuddy_test",
 )
 
 import httpx  # noqa: E402

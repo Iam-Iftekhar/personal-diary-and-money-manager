@@ -1,4 +1,4 @@
-# Ifty — Personal Life Notebook
+# P-BUDDY — Personal Life Notebook
 
 A personal notebook for diary entries, money and tasks. The repository currently
 holds **Phases 1–9**: the database, the design system and shell, the identity
@@ -20,7 +20,7 @@ Delivered so far:
 | 9 — Backup, recovery, export | `backup.sh` restore points (dump + media + checksummed manifest, 7/4/12 retention, optional `age`), `restore.sh` runbook, `restore-drill.sh` with row-count/total/media verification, personal export zip with a signed one-hour single-use link, backup and drill status in the health panel |
 
 Architecture, schema, security model and the phase plan live in the artifact
-*Ifty — Personal Life Notebook: Architecture & Delivery Plan*.
+*P-BUDDY — Personal Life Notebook: Architecture & Delivery Plan*.
 
 ## Requirements
 
@@ -32,10 +32,10 @@ Architecture, schema, security model and the phase plan live in the artifact
 
 ```bash
 # 1. Database
-podman volume create ifty_pgdata
-podman run -d --name ifty-pg \
-  -e POSTGRES_USER=ifty -e POSTGRES_PASSWORD=ifty_dev_password -e POSTGRES_DB=ifty \
-  -p 127.0.0.1:5433:5432 -v ifty_pgdata:/var/lib/postgresql/data \
+podman volume create pbuddy_pgdata
+podman run -d --name pbuddy-pg \
+  -e POSTGRES_USER=pbuddy -e POSTGRES_PASSWORD=pbuddy_dev_password -e POSTGRES_DB=pbuddy \
+  -p 127.0.0.1:5433:5432 -v pbuddy_pgdata:/var/lib/postgresql/data \
   docker.io/library/postgres:17-alpine
 
 # 2. Environment
@@ -56,8 +56,8 @@ cd ../frontend && npm install
 Create the test databases once (the suite also creates them if missing):
 
 ```bash
-podman exec ifty-pg createdb -U ifty ifty_test
-podman exec ifty-pg createdb -U ifty ifty_migration_test
+podman exec pbuddy-pg createdb -U pbuddy pbuddy_test
+podman exec pbuddy-pg createdb -U pbuddy pbuddy_migration_test
 ```
 
 ## Running it
@@ -107,11 +107,12 @@ Backup and restore, from the repository root (see
 | --- | --- |
 | Write a restore point | `./scripts/backup.sh` |
 | Prove it restores, and write the drill report | `./scripts/restore-drill.sh` |
-| Restore into a scratch database | `./scripts/restore.sh backend/var/backups/restore-point.json ifty_restored` |
+| Restore into a scratch database | `./scripts/restore.sh backend/var/backups/restore-point.json pbuddy_restored` |
 | Install the daily systemd user timer | `./scripts/install-backup-schedule.sh` |
+| Rename an install that still uses the old names | `./scripts/migrate-rename-pbuddy.sh` |
 
 The scripts write `backend/var/backups/` by default (`BACKUP_DIR`), use the host's
-`pg_dump` when it exists and otherwise `podman exec ifty-pg`, and keep 7 daily,
+`pg_dump` when it exists and otherwise `podman exec pbuddy-pg`, and keep 7 daily,
 4 weekly and 12 monthly restore points. Each backup has its own
 `restore-point-<stamp>.json` (copied with the weekly and monthly archives), with
 finance totals as exact decimal strings; `restore-point.json` is the newest and
@@ -285,7 +286,7 @@ trusting it, because a front page that disagreed with its module would be worse
 than no front page.
 
 **Password reset has no mail transport yet.** `POST /auth/password/forgot`
-writes the link to the API log (`logging` name `ifty.auth`) so a single-operator
+writes the link to the API log (`logging` name `pbuddy.auth`) so a single-operator
 install can complete the flow. Mail delivery is not implemented; a real install
 would wire a transport and stop logging the link.
 

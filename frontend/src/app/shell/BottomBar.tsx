@@ -11,7 +11,7 @@ export function BottomBar({ active }: BottomBarProps) {
   return (
     <nav
       aria-label="Sections"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-rule bg-paper pb-[env(safe-area-inset-bottom)] md:hidden"
+      className="glass-bar fixed inset-x-0 bottom-0 z-40 border-t pb-[env(safe-area-inset-bottom)] md:hidden"
     >
       <ul className="grid grid-cols-5">
         {NAV_ITEMS.map((item) => {
@@ -19,14 +19,31 @@ export function BottomBar({ active }: BottomBarProps) {
           const Icon = item.icon
           const content = (
             <>
-              <Icon size={18} strokeWidth={1.5} aria-hidden="true" />
-              <span className="text-[10px] tracking-[0.04em]">{item.label}</span>
+              <span
+                className={cn(
+                  'flex h-7 w-11 items-center justify-center rounded-full transition-colors duration-150',
+                  isActive && 'nav-pill-active',
+                )}
+              >
+                <Icon
+                  size={18}
+                  strokeWidth={isActive ? 2 : 1.75}
+                  aria-hidden="true"
+                  className={isActive ? 'text-ochre-text' : undefined}
+                />
+              </span>
+              <span
+                className={cn(
+                  'text-[10px] font-medium tracking-[0.01em]',
+                  isActive ? 'text-ink' : 'text-muted',
+                )}
+              >
+                {item.label}
+              </span>
             </>
           )
-          const shared = cn(
-            'flex h-14 w-full flex-col items-center justify-center gap-1 transition-colors',
-            isActive ? 'text-ochre-text' : 'text-muted',
-          )
+          const shared =
+            'flex h-[58px] w-full flex-col items-center justify-center gap-0.5 transition-colors'
 
           return (
             <li key={item.key}>
@@ -34,7 +51,7 @@ export function BottomBar({ active }: BottomBarProps) {
                 <Link
                   to={item.to}
                   aria-current={isActive ? 'page' : undefined}
-                  className={cn(shared, !isActive && 'active:bg-sunk')}
+                  className={cn(shared, isActive ? 'text-ink' : 'text-muted')}
                 >
                   {content}
                 </Link>

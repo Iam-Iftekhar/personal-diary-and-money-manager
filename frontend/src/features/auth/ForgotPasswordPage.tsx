@@ -37,7 +37,7 @@ export function ForgotPasswordPage() {
           API log instead of an inbox. If that address has an account, the link is there
           and expires in an hour.
         </p>
-        <p className="mt-6 border-l-2 border-ochre bg-surface py-2 pl-3 text-[13px] text-ink">
+        <p className="mt-6 glass-card px-4 py-3 text-[13px] text-ink">
           Nothing is sent to addresses without an account — the answer is the same either
           way.
         </p>

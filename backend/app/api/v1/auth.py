@@ -49,7 +49,7 @@ from app.services import audit
 from app.services.rate_limit import limiter
 from app.services.seed import seed_new_user
 
-logger = logging.getLogger("ifty.auth")
+logger = logging.getLogger("pbuddy.auth")
 
 router = APIRouter(prefix="/api/v1/auth", tags=["auth"])
 

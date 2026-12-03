@@ -33,7 +33,7 @@ async def test_register_sets_httponly_session_cookie(client) -> None:
     assert body["currency"] == "BDT"
 
     cookie = response.headers["set-cookie"].lower()
-    assert "ifty_session=" in cookie
+    assert "pbuddy_session=" in cookie
     assert "httponly" in cookie
     assert "samesite=lax" in cookie
     assert "path=/" in cookie
@@ -175,7 +175,7 @@ async def test_password_change_revokes_other_sessions(client) -> None:
 
 async def test_password_reset_token_is_single_use(client, caplog) -> None:
     await register(client)
-    caplog.set_level(logging.INFO, logger="ifty.auth")
+    caplog.set_level(logging.INFO, logger="pbuddy.auth")
 
     forgot = await client.post(
         "/api/v1/auth/password/forgot",
@@ -212,7 +212,7 @@ async def test_password_reset_token_is_single_use(client, caplog) -> None:
 
 async def test_expired_reset_token_is_refused(client, caplog, engine: AsyncEngine) -> None:
     await register(client)
-    caplog.set_level(logging.INFO, logger="ifty.auth")
+    caplog.set_level(logging.INFO, logger="pbuddy.auth")
     await client.post(
         "/api/v1/auth/password/forgot",
         json={"email": "ada@example.com"},
@@ -236,7 +236,7 @@ async def test_expired_reset_token_is_refused(client, caplog, engine: AsyncEngin
 
 async def test_requesting_a_new_reset_link_invalidates_the_old_one(client, caplog) -> None:
     await register(client)
-    caplog.set_level(logging.INFO, logger="ifty.auth")
+    caplog.set_level(logging.INFO, logger="pbuddy.auth")
 
     for _ in range(2):
         asked = await client.post(

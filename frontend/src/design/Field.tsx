@@ -47,8 +47,8 @@ function FieldShell({
   )
 }
 
-const RULED =
-  'w-full rounded-none border-0 border-b border-field-line bg-transparent px-0 py-2 text-[15px] text-ink placeholder:text-muted/60 transition-colors hover:border-ink-soft focus:border-ochre'
+const FIELD =
+  'glass-field w-full px-3 py-2 text-[15px] text-ink placeholder:text-muted/70 transition-colors hover:border-rule-strong focus:border-ochre focus:outline-none focus-visible:outline-none'
 
 export type InputProps = InputHTMLAttributes<HTMLInputElement> & {
   label: string
@@ -74,7 +74,7 @@ export function Input({ label, hint, error, className, id, ...rest }: InputProps
         id={fieldId}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : hint ? hintId : undefined}
-        className={cn(RULED, error && 'border-danger', className)}
+        className={cn(FIELD, error && 'border-danger', className)}
         {...rest}
       />
     </FieldShell>
@@ -106,7 +106,7 @@ export function Textarea({ label, hint, error, className, id, ...rest }: Textare
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : hint ? hintId : undefined}
         className={cn(
-          RULED,
+          FIELD,
           'min-h-24 resize-none leading-relaxed',
           error && 'border-danger',
           className,
@@ -143,7 +143,7 @@ export function Select({ label, hint, error, options, className, id, ...rest }: 
           id={fieldId}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? errorId : hint ? hintId : undefined}
-          className={cn(RULED, 'cursor-pointer appearance-none pr-7', className)}
+          className={cn(FIELD, 'cursor-pointer appearance-none pr-8', className)}
           {...rest}
         >
           {options.map((option) => (
@@ -155,8 +155,8 @@ export function Select({ label, hint, error, options, className, id, ...rest }: 
         <ChevronDown
           aria-hidden="true"
           size={15}
-          strokeWidth={1.5}
-          className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-muted"
+          strokeWidth={1.75}
+          className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-muted"
         />
       </div>
     </FieldShell>
@@ -175,19 +175,19 @@ export function Checkbox({ label, className, id, checked, ...rest }: CheckboxPro
       htmlFor={fieldId}
       className={cn('inline-flex cursor-pointer items-center gap-2.5 text-sm text-ink', className)}
     >
-      <span className="relative flex h-4 w-4 items-center justify-center rounded-xs border border-field-line bg-transparent">
+      <span className="relative flex h-[18px] w-[18px] items-center justify-center rounded-[6px] border border-field-line bg-[var(--glass-strong)]">
         <input
           id={fieldId}
           type="checkbox"
           checked={checked}
-          className="peer absolute inset-0 h-full w-full cursor-pointer appearance-none rounded-xs checked:border-ink checked:bg-ink"
+          className="peer absolute inset-0 h-full w-full cursor-pointer appearance-none rounded-[6px] checked:border-0 checked:bg-[linear-gradient(180deg,#655cf2,#4a40d4)]"
           {...rest}
         />
         <Check
           aria-hidden="true"
           size={12}
-          strokeWidth={2.5}
-          className="pointer-events-none relative text-paper opacity-0 peer-checked:opacity-100"
+          strokeWidth={3}
+          className="pointer-events-none relative text-white opacity-0 peer-checked:opacity-100"
         />
       </span>
       {label}
@@ -222,15 +222,17 @@ export function Toggle({ label, checked, onChange, hint }: ToggleProps) {
         aria-describedby={hint ? hintId : undefined}
         onClick={() => onChange(!checked)}
         className={cn(
-          'relative mt-0.5 h-5 w-9 shrink-0 rounded-xs border transition-colors duration-150',
-          checked ? 'border-ink bg-ink' : 'border-field-line bg-transparent hover:border-ink-soft',
+          'relative mt-0.5 h-[22px] w-[38px] shrink-0 rounded-full border transition-colors duration-200',
+          checked
+            ? 'border-transparent bg-[linear-gradient(180deg,#655cf2,#4a40d4)]'
+            : 'border-rule-strong bg-sunk hover:border-field-line',
         )}
       >
         <span
           aria-hidden="true"
           className={cn(
-            'absolute top-[3px] h-3 w-3.5 rounded-xs transition-all duration-150',
-            checked ? 'left-[18px] bg-paper' : 'left-[3px] bg-muted',
+            'absolute top-[3px] h-[14px] w-[14px] rounded-full bg-white shadow-[0_1px_2px_rgba(13,21,38,0.35)] transition-all duration-200',
+            checked ? 'left-[19px]' : 'left-[3px] bg-white/90',
           )}
         />
       </button>

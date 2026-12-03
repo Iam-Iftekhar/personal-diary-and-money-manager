@@ -46,7 +46,7 @@ export function LoginPage() {
       </p>
 
       {notice ? (
-        <p className="mt-6 border-l-2 border-sage bg-surface py-2 pl-3 text-[13px] text-ink">
+        <p className="mt-6 glass-card px-4 py-3 text-[13px] text-ink">
           {notice}
         </p>
       ) : null}

@@ -1,5 +1,5 @@
 const API_ROOT = '/api/v1'
-const CSRF_COOKIE = 'ifty_csrf'
+const CSRF_COOKIE = 'pbuddy_csrf'
 
 export class ApiError extends Error {
   readonly status: number

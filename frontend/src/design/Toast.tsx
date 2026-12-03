@@ -6,9 +6,9 @@ import { cn } from '../lib/cn'
 export type ToastTone = 'info' | 'success' | 'error'
 
 const TONES: Record<ToastTone, string> = {
-  info: 'border-ochre',
-  success: 'border-sage',
-  error: 'border-danger',
+  info: 'bg-ochre',
+  success: 'bg-sage',
+  error: 'bg-danger',
 }
 
 type ToastProps = {
@@ -23,13 +23,12 @@ export function Toast({ tone = 'info', title, children, onDismiss, className }: 
   return (
     <div
       role={tone === 'error' ? 'alert' : 'status'}
-      className={cn(
-        'flex items-start gap-3 border-l-2 bg-surface py-3 pl-4 pr-2.5',
-        'shadow-[0_1px_0_rgba(28,27,23,0.06)]',
-        TONES[tone],
-        className,
-      )}
+      className={cn('glass-card flex items-start gap-3 py-3 pl-4 pr-2.5', className)}
     >
+      <span
+        aria-hidden="true"
+        className={cn('mt-[7px] h-2 w-2 shrink-0 rounded-full', TONES[tone])}
+      />
       <div className="min-w-0 flex-1">
         <p className="text-[13px] font-medium text-ink">{title}</p>
         {children ? (
@@ -41,9 +40,9 @@ export function Toast({ tone = 'info', title, children, onDismiss, className }: 
           type="button"
           onClick={onDismiss}
           aria-label="Dismiss"
-          className="rounded-sm p-1 text-muted transition-colors hover:bg-sunk hover:text-ink"
+          className="rounded-full p-1 text-muted transition-colors hover:bg-sunk hover:text-ink"
         >
-          <X size={14} strokeWidth={1.5} aria-hidden="true" />
+          <X size={14} strokeWidth={1.75} aria-hidden="true" />
         </button>
       ) : null}
     </div>

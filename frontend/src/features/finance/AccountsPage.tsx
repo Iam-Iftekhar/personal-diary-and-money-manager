@@ -252,7 +252,7 @@ export function AccountsPage() {
           </ul>
         )}
 
-        <div className="mt-6 grid gap-4 border border-rule bg-surface/40 p-4 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="mt-6 grid gap-4 glass-card p-4 sm:grid-cols-2 lg:grid-cols-5">
           <Input
             label="Name"
             value={name}
@@ -347,7 +347,7 @@ export function AccountsPage() {
           ))}
         </div>
 
-        <div className="mt-6 grid gap-4 border border-rule bg-surface/40 p-4 sm:grid-cols-3">
+        <div className="mt-6 grid gap-4 glass-card p-4 sm:grid-cols-3">
           <Input
             label="New category"
             value={categoryName}

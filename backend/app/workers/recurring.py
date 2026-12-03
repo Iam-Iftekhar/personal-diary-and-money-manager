@@ -14,7 +14,7 @@ import logging
 from app.db.session import SessionLocal
 from app.services.recurrence import tick
 
-logger = logging.getLogger("ifty.recurring")
+logger = logging.getLogger("pbuddy.recurring")
 
 
 async def run(interval_seconds: int) -> None:

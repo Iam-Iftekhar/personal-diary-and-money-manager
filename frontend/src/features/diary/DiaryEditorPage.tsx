@@ -512,7 +512,7 @@ function EntryWriter({ entry: initial }: { entry: Entry }) {
           <button
             type="button"
             onClick={() => void finish()}
-            className="inline-flex h-8 items-center border border-field-line px-3 text-[12px] text-ink transition-colors hover:border-ink hover:bg-surface"
+            className="inline-flex h-8 items-center border border-field-line px-3 text-[12px] text-ink transition-colors hover:border-ink hover:bg-[var(--glass-strong)]"
           >
             Done
           </button>

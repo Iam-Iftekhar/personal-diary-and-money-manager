@@ -124,7 +124,7 @@ async def download_export(
     return FileResponse(
         path,
         media_type="application/zip",
-        filename=f"ifty-export-{job.created_at.date().isoformat()}.zip",
+        filename=f"pbuddy-export-{job.created_at.date().isoformat()}.zip",
         headers={"Cache-Control": "no-store"},
         background=BackgroundTask(export_service.expire_job, job.id),
     )

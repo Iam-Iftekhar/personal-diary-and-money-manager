@@ -46,7 +46,7 @@ async def start_challenge(client, email: str = "ada@example.com") -> str:
     body = response.json()
     assert body["mfa_required"] is True
     assert body.get("user") is None
-    assert "ifty_session" not in response.headers.get("set-cookie", "")
+    assert "pbuddy_session" not in response.headers.get("set-cookie", "")
     return str(body["challenge"])
 
 
@@ -71,7 +71,7 @@ async def test_enrolment_returns_secret_uri_and_qr(client) -> None:
 
     assert len(enrolment["secret"]) == 32
     assert enrolment["otpauth_uri"].startswith("otpauth://totp/")
-    assert "issuer=Ifty" in enrolment["otpauth_uri"]
+    assert "issuer=P-BUDDY" in enrolment["otpauth_uri"]
     assert enrolment["qr_data_uri"].startswith("data:image/svg+xml;base64,")
 
     me = await client.get("/api/v1/me")

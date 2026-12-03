@@ -173,7 +173,7 @@ function ImageBlockView({ node, updateAttributes, deleteNode, selected, editor, 
           }}
           aria-label="Move image between blocks"
           title="Drag to move, or use the arrow keys"
-          className="mt-1 flex h-7 w-9 shrink-0 cursor-grab touch-none items-center justify-center border border-rule bg-surface text-muted opacity-60 transition-colors hover:border-ink hover:text-ink group-hover:opacity-100 focus-visible:opacity-100 active:cursor-grabbing"
+          className="mt-1 flex h-7 w-9 shrink-0 cursor-grab touch-none items-center justify-center rounded-full border border-rule bg-[var(--glass-strong)] text-muted opacity-60 transition-colors hover:border-ink hover:text-ink group-hover:opacity-100 focus-visible:opacity-100 active:cursor-grabbing"
         >
           <GripVertical size={14} strokeWidth={1.5} aria-hidden="true" />
         </button>
@@ -195,7 +195,7 @@ function ImageBlockView({ node, updateAttributes, deleteNode, selected, editor, 
           />
 
           <div className="mt-2 flex flex-wrap items-center gap-2 border-t border-rule pt-2">
-            <span className="flex items-center border border-rule bg-surface">
+            <span className="flex items-center overflow-hidden rounded-full border border-rule bg-[var(--glass-strong)]">
               <AlignButton
                 active={attrs.align === 'left'}
                 label="Align left"

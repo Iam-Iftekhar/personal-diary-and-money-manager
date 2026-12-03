@@ -3,7 +3,7 @@
 #
 #   ./scripts/restore-drill.sh [path/to/restore-point.json]
 #
-# Restores into the throwaway database DRILL_DB (default ifty_restore_drill) and
+# Restores into the throwaway database DRILL_DB (default pbuddy_restore_drill) and
 # compares per-table row counts, finance totals and every media checksum with the
 # manifest. Exits non-zero on any drift. A missing dump file fails the drill: the
 # presence of a filename is not evidence of a backup.

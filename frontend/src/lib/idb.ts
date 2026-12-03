@@ -8,7 +8,7 @@
 
 import type { Doc } from '../api/diary'
 
-const DB_NAME = 'ifty-diary'
+const DB_NAME = 'pbuddy-diary'
 const STORE = 'drafts'
 const DB_VERSION = 1
 

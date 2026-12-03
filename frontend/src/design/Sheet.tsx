@@ -72,7 +72,7 @@ function Overlay({ open, onClose, title, description, children, footer, align }:
         tabIndex={-1}
         aria-label="Close"
         onClick={onClose}
-        className="absolute inset-0 cursor-default bg-[rgb(20_19_16/0.42)]"
+        className="absolute inset-0 cursor-default bg-[rgba(8,12,24,0.45)] backdrop-blur-[3px] fade-panel"
       />
       <div
         ref={panelRef}
@@ -82,15 +82,15 @@ function Overlay({ open, onClose, title, description, children, footer, align }:
         aria-describedby={description ? descriptionId : undefined}
         tabIndex={-1}
         className={cn(
-          'relative flex flex-col border-rule bg-surface shadow-[0_24px_60px_rgba(20,19,16,0.18)] outline-none',
+          'relative flex flex-col outline-none',
           align === 'right'
-            ? 'ml-auto h-full w-full max-w-[430px] border-l sheet-panel'
-            : 'm-auto h-auto max-h-[calc(100dvh-3rem)] w-[calc(100%-2rem)] max-w-[540px] border dialog-panel',
+            ? 'glass-panel ml-auto h-full w-full max-w-[430px] rounded-none rounded-l-[22px] border-y-0 border-r-0 sheet-panel'
+            : 'glass-panel m-auto h-auto max-h-[calc(100dvh-3rem)] w-[calc(100%-2rem)] max-w-[540px] dialog-panel',
         )}
       >
         <header className="flex items-start justify-between gap-6 border-b border-rule px-6 py-5">
           <div className="min-w-0">
-            <h2 id={titleId} className="text-[22px] leading-tight text-ink">
+            <h2 id={titleId} className="text-[21px] leading-tight tracking-[-0.03em] text-ink">
               {title}
             </h2>
             {description ? (
@@ -103,9 +103,9 @@ function Overlay({ open, onClose, title, description, children, footer, align }:
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="-mr-1 shrink-0 rounded-sm p-1 text-muted transition-colors hover:bg-sunk hover:text-ink"
+            className="-mr-1 shrink-0 rounded-full p-1.5 text-muted transition-colors hover:bg-sunk hover:text-ink"
           >
-            <X size={16} strokeWidth={1.5} aria-hidden="true" />
+            <X size={16} strokeWidth={1.75} aria-hidden="true" />
           </button>
         </header>
 

@@ -1,18 +1,19 @@
-name: ifty
+name: pbuddy
 
 services:
   db:
     image: postgres:17-alpine
+    container_name: pbuddy-pg
     environment:
-      POSTGRES_USER: ifty
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ifty_dev_password}
-      POSTGRES_DB: ifty
+      POSTGRES_USER: pbuddy
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pbuddy_dev_password}
+      POSTGRES_DB: pbuddy
     ports:
       - "127.0.0.1:5433:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ifty -d ifty"]
+      test: ["CMD-SHELL", "pg_isready -U pbuddy -d pbuddy"]
       interval: 5s
       timeout: 3s
       retries: 10
@@ -22,16 +23,20 @@ services:
     environment:
       APP_ENV: production
       SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY in .env before running compose}
-      DATABASE_URL: postgresql+psycopg://ifty:${POSTGRES_PASSWORD:-ifty_dev_password}@db:5432/ifty
-      MEDIA_ROOT: /var/lib/ifty/media
+      DATABASE_URL: postgresql+psycopg://pbuddy:${POSTGRES_PASSWORD:-pbuddy_dev_password}@db:5432/pbuddy
+      MEDIA_ROOT: /var/lib/pbuddy/media
     ports:
       - "127.0.0.1:8000:8000"
     volumes:
-      - media:/var/lib/ifty/media
+      - media:/var/lib/pbuddy/media
     depends_on:
       db:
         condition: service_healthy
 
+# The names are pinned so a project rename keeps pointing at the data that is
+# already there instead of starting on empty volumes.
 volumes:
   pgdata:
+    name: pbuddy_pgdata
   media:
+    name: pbuddy_media

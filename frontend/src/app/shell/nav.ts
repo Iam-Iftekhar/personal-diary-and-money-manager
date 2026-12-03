@@ -1,4 +1,4 @@
-import { BookOpen, ListChecks, MoreHorizontal, Sun, Wallet } from 'lucide-react'
+import { CircleCheckBig, House, NotebookPen, Settings, Wallet } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
 export type NavKey = 'today' | 'diary' | 'money' | 'tasks' | 'more'
@@ -12,11 +12,11 @@ export type NavItem = {
 }
 
 export const NAV_ITEMS: NavItem[] = [
-  { key: 'today', label: 'Today', icon: Sun, to: '/' },
-  { key: 'diary', label: 'Diary', icon: BookOpen, to: '/diary' },
+  { key: 'today', label: 'Today', icon: House, to: '/' },
+  { key: 'diary', label: 'Diary', icon: NotebookPen, to: '/diary' },
   { key: 'money', label: 'Money', icon: Wallet, to: '/finance' },
-  { key: 'tasks', label: 'Tasks', icon: ListChecks, to: '/tasks' },
-  { key: 'more', label: 'More', icon: MoreHorizontal, to: '/settings/profile' },
+  { key: 'tasks', label: 'Tasks', icon: CircleCheckBig, to: '/tasks' },
+  { key: 'more', label: 'More', icon: Settings, to: '/settings/profile' },
 ]
 
 export function navKeyForPath(pathname: string): NavKey {

@@ -604,7 +604,7 @@ async def _build(db: AsyncSession, user: User, path: Path) -> None:
         archive.writestr(
             README_NAME,
             (
-                "Ifty — personal data export\n"
+                "P-BUDDY — personal data export\n"
                 "===========================\n\n"
                 f"Generated: {_utcnow().isoformat()}\n"
                 f"Archive schema version: {SCHEMA_VERSION}\n"

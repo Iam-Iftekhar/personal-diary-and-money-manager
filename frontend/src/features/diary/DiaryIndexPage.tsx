@@ -151,7 +151,7 @@ export function DiaryIndexPage() {
         <div className="flex items-center gap-2">
           <Link
             to="/diary/tags"
-            className="inline-flex h-10 items-center gap-1.5 border border-field-line px-3 text-[13px] text-ink transition-colors hover:border-ink hover:bg-surface"
+            className="inline-flex h-10 items-center gap-1.5 border border-field-line px-3 text-[13px] text-ink transition-colors hover:border-ink hover:bg-[var(--glass-strong)]"
           >
             <TagIcon size={14} strokeWidth={1.5} aria-hidden="true" />
             Tags

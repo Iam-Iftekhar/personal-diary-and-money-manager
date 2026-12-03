@@ -39,7 +39,7 @@ It refuses to start when the target filesystem has less than `MIN_FREE_MB`
 (default 256) free, dumps into a hidden `.tmp` file, checks the dump is not
 empty, hashes it, then renames it into place. It fails loudly if `pg_dump` is
 missing and no container is reachable. It also takes a non-blocking `flock` on
-`$BACKUP_DIR/.ifty-backup.lock`, shared with `restore-drill.sh`: a run that
+`$BACKUP_DIR/.pbuddy-backup.lock`, shared with `restore-drill.sh`: a run that
 overlaps another backup or drill stops with "another backup or restore drill is
 already running" instead of racing it.
 
@@ -56,14 +56,14 @@ once immediately so the unit is proven, not just written:
 ```
 
 ```bash
-systemctl --user list-timers ifty-backup.timer
-journalctl --user -u ifty-backup.service --since today
+systemctl --user list-timers pbuddy-backup.timer
+journalctl --user -u pbuddy-backup.service --since today
 ```
 
 The timer does not start the database, so the Postgres container must be running
 when it fires. Overrides the unit needs (`APP_DB`, `BACKUP_DIR`, `PGPASSWORD`,
 `BACKUP_AGE_RECIPIENT`, `AGE_IDENTITY`) go in
-`systemctl --user edit ifty-backup.service`; otherwise it uses the same defaults
+`systemctl --user edit pbuddy-backup.service`; otherwise it uses the same defaults
 as a manual run.
 
 The installer also enables lingering (`loginctl enable-linger`), so the timer
@@ -71,8 +71,8 @@ keeps running after logout; where that needs administrator approval it prints
 the command instead. Without systemd, the equivalent cron entries are:
 
 ```cron
-15 2 * * * cd /path/to/ifty && ./scripts/backup.sh >> var/backup.log 2>&1
-40 2 * * * cd /path/to/ifty && ./scripts/restore-drill.sh >> var/backup.log 2>&1
+15 2 * * * cd /path/to/pbuddy && ./scripts/backup.sh >> var/backup.log 2>&1
+40 2 * * * cd /path/to/pbuddy && ./scripts/restore-drill.sh >> var/backup.log 2>&1
 ```
 
 Both scripts take the same lock, so the cron pair and a manual run still cannot
@@ -105,7 +105,7 @@ offsite copy; the restore scripts read it from `AGE_IDENTITY`.
 ```
 
 It restores the dump named by the manifest into `DRILL_DB`
-(`ifty_restore_drill`), then compares against that manifest:
+(`pbuddy_restore_drill`), then compares against that manifest:
 
 1. the dump's sha256 against the manifest;
 2. every table's row count (20 tables, including `audit_events` and
@@ -139,10 +139,10 @@ says nothing about that backup.
 2. Restore into a fresh database and check it:
 
    ```bash
-   ./scripts/restore.sh backend/var/backups/restore-point.json ifty_restored
+   ./scripts/restore.sh backend/var/backups/restore-point.json pbuddy_restored
    ```
 
-   The script verifies the checksum, creates `ifty_restored`, runs
+   The script verifies the checksum, creates `pbuddy_restored`, runs
    `pg_restore`, applies `alembic upgrade head` against it, unpacks media into
    `--media-dir` (default `MEDIA_ROOT`), and compares row
    counts and finance totals with the manifest. It refuses to target the live
@@ -151,7 +151,7 @@ says nothing about that backup.
 3. Point the environment at the restored copies:
 
    ```bash
-   DATABASE_URL=postgresql+psycopg://ifty:…@127.0.0.1:5433/ifty_restored
+   DATABASE_URL=postgresql+psycopg://pbuddy:…@127.0.0.1:5433/pbuddy_restored
    MEDIA_ROOT=/path/to/restored/media
    ```
 
@@ -162,10 +162,51 @@ says nothing about that backup.
    mismatch means something changed after the dump was taken.
 
 If the restored database is good and should become the live one, rename the
-databases during the same maintenance window (`ALTER DATABASE ifty RENAME TO
-ifty_old; ALTER DATABASE ifty_restored RENAME TO ifty;`) or point
-`DATABASE_URL` at the restored name permanently. Keep `ifty_old` until the site
-has been used successfully for a day.
+databases during the same maintenance window (`ALTER DATABASE pbuddy RENAME TO
+pbuddy_old; ALTER DATABASE pbuddy_restored RENAME TO pbuddy;`) or point
+`DATABASE_URL` at the restored name permanently. Keep `pbuddy_old` until the
+site has been used successfully for a day.
+
+## Renaming an installation
+
+An install created before the P-BUDDY rename still has the old database, role,
+container, volume and timer names. `scripts/migrate-rename-pbuddy.sh` renames
+them **on a copy**, so the old install stays where it was until `--drop-old`:
+
+```bash
+# 1. Stop the API (it holds the database open), then look at the plan
+./scripts/migrate-rename-pbuddy.sh --dry-run
+
+# 2. Do it
+./scripts/migrate-rename-pbuddy.sh
+
+# 3. Start the API against the renamed database
+cd backend && .venv/bin/uvicorn app.main:app --port 8000
+```
+
+What it does, in order: writes a restore point under the current names, stops
+the old `ifty-backup.timer`, stops and keeps the old container as `ifty-pg-old`,
+copies `ifty_pgdata` into `pbuddy_pgdata`, renames the role and the `ifty`,
+`ifty_test`, `ifty_migration_test` and `ifty_restore_drill` databases inside
+that copy, creates and starts `pbuddy-pg` on the new volume, installs the
+`pbuddy-backup.*` units and removes the old ones, rewrites `DATABASE_URL` in
+`.env` (backup: `.env.bak-<stamp>`), and runs `restore-drill.sh`, which proves
+the renamed copy against the restore point.
+
+The dev password changes only while it is still the old default
+`ifty_dev_password`; a password the operator chose is left alone.
+
+Rolling back before `--drop-old`:
+
+```bash
+podman stop pbuddy-pg
+podman start ifty-pg-old
+cp .env.bak-<stamp> .env
+```
+
+Once the new install has been used, `./scripts/migrate-rename-pbuddy.sh
+--drop-old` removes `ifty-pg-old` and `ifty_pgdata`. Test exports move with the
+migration: `IFTY_TEST_DATABASE_URL` is now `PBUDDY_TEST_DATABASE_URL`.
 
 ## Recovering only media
 

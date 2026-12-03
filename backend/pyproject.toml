@@ -1,7 +1,7 @@
 [project]
-name = "ifty-backend"
+name = "pbuddy-backend"
 version = "0.1.0"
-description = "Ifty — personal life notebook API"
+description = "P-BUDDY — personal life notebook API"
 requires-python = ">=3.13"
 dependencies = [
     "alembic==1.20.1",

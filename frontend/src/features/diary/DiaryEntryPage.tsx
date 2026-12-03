@@ -60,7 +60,7 @@ export function DiaryEntryPage() {
         </Link>
         <Link
           to={`/diary/${entry.id}/edit`}
-          className="inline-flex h-8 items-center gap-1.5 border border-field-line px-3 text-[12px] text-ink transition-colors hover:border-ink hover:bg-surface"
+          className="inline-flex h-8 items-center gap-1.5 border border-field-line px-3 text-[12px] text-ink transition-colors hover:border-ink hover:bg-[var(--glass-strong)]"
         >
           <Pencil size={13} strokeWidth={1.5} aria-hidden="true" />
           Edit

@@ -1,3 +1,3 @@
-"""Ifty backend package."""
+"""P-BUDDY backend package."""
 
 __version__ = "0.1.0"

@@ -86,7 +86,7 @@ export function EditorToolbar({
   }
 
   return (
-    <div className="sticky top-0 z-20 -mx-1 flex items-center gap-1 overflow-x-auto border-b border-rule bg-paper/95 px-1 py-2 backdrop-blur-sm">
+    <div className="sticky top-0 z-20 -mx-1 flex items-center gap-1 overflow-x-auto border-b border-rule glass-bar px-1 py-2">
       <ToolButton
         label="Undo"
         disabled={!editor.can().undo()}

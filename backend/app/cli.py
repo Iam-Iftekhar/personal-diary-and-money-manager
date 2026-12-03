@@ -150,7 +150,7 @@ def _prompt_password() -> str:
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        prog="python -m app.cli", description="Ifty operator commands."
+        prog="python -m app.cli", description="P-BUDDY operator commands."
     )
     commands = parser.add_subparsers(dest="command", required=True)
 

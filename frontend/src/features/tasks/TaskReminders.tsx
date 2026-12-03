@@ -61,7 +61,7 @@ export function TaskReminders() {
   return (
     <div
       aria-live="polite"
-      className="fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] right-4 z-40 w-[min(360px,calc(100vw-2rem))] border-l-2 border-sage bg-surface p-4 shadow-[0_24px_60px_rgba(20,19,16,0.18)] md:bottom-6"
+      className="fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] right-4 z-40 w-[min(360px,calc(100vw-2rem))] glass-panel p-4 md:bottom-6"
     >
       <p className="eyebrow text-sage-text">Reminders</p>
       <ul className="mt-2">

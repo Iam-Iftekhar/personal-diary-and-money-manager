@@ -27,7 +27,7 @@ export function useTheme(): { theme: Theme; toggleTheme: () => void } {
       ?.setAttribute('content', theme === 'dark' ? '#131311' : '#F6F2EA')
     if (forced) return
     try {
-      localStorage.setItem('ifty.theme', theme)
+      localStorage.setItem('pbuddy.theme', theme)
     } catch {
       // Private-mode storage failures must not break the interface.
     }

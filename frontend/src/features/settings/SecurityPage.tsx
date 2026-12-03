@@ -236,7 +236,7 @@ function MfaSection({
       </p>
 
       {codes ? (
-        <div className="mt-6 border-l-2 border-ochre bg-surface py-4 pl-4 pr-4">
+        <div className="mt-6 glass-card px-4 py-4">
           <p className="text-[13px] text-ink">
             These codes are shown once. Keep them somewhere that is not this device.
           </p>
@@ -254,7 +254,7 @@ function MfaSection({
               const url = URL.createObjectURL(blob)
               const link = document.createElement('a')
               link.href = url
-              link.download = 'ifty-recovery-codes.txt'
+              link.download = 'pbuddy-recovery-codes.txt'
               link.click()
               URL.revokeObjectURL(url)
             }}
@@ -270,7 +270,7 @@ function MfaSection({
             <img
               src={enrolment.qr_data_uri}
               alt="QR code for the authenticator app"
-              className="h-[168px] w-[168px] shrink-0 border border-rule bg-surface p-2"
+              className="h-[168px] w-[168px] shrink-0 rounded-xl border border-rule bg-white p-2"
             />
             <div className="min-w-0">
               <p className="text-[13px] leading-relaxed text-muted">

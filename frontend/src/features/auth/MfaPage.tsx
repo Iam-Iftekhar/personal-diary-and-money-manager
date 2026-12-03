@@ -48,7 +48,7 @@ export function MfaPage() {
       <p className="mt-3 text-[14px] leading-relaxed text-muted">
         {recovery
           ? 'Each recovery code works once. A new set can be made from your security settings.'
-          : 'Open your authenticator and enter the code it shows for Ifty.'}
+          : 'Open your authenticator and enter the code it shows for P-BUDDY.'}
       </p>
 
       <form onSubmit={handleSubmit} className="mt-9 flex flex-col gap-6">

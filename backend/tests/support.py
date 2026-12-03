@@ -13,8 +13,8 @@ BACKEND_DIR = Path(__file__).resolve().parents[1]
 
 # Tests never point at the development database unless explicitly told to.
 TEST_DATABASE_URL = os.environ.get(
-    "IFTY_TEST_DATABASE_URL",
-    "postgresql+psycopg://ifty:ifty_dev_password@127.0.0.1:5433/ifty_test",
+    "PBUDDY_TEST_DATABASE_URL",
+    "postgresql+psycopg://pbuddy:pbuddy_dev_password@127.0.0.1:5433/pbuddy_test",
 )
 
 

@@ -8,15 +8,15 @@ set -euo pipefail
 
 ROOT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 
-APP_DB=${APP_DB:-ifty}
-APP_DB_USER=${APP_DB_USER:-ifty}
-PG_CONTAINER=${PG_CONTAINER:-ifty-pg}
+APP_DB=${APP_DB:-pbuddy}
+APP_DB_USER=${APP_DB_USER:-pbuddy}
+PG_CONTAINER=${PG_CONTAINER:-pbuddy-pg}
 PG_HOST=${PG_HOST:-127.0.0.1}
 PG_PORT=${PG_PORT:-5433}
 BACKUP_DIR=${BACKUP_DIR:-$ROOT_DIR/backend/var/backups}
 MEDIA_ROOT=${MEDIA_ROOT:-$ROOT_DIR/backend/var/media}
 MIN_FREE_MB=${MIN_FREE_MB:-256}
-DRILL_DB=${DRILL_DB:-ifty_restore_drill}
+DRILL_DB=${DRILL_DB:-pbuddy_restore_drill}
 
 # Every tenant table, for the row-count comparison.
 TABLES="users sessions audit_events tags diary_entries diary_entry_tags \
@@ -30,7 +30,7 @@ die() { log "ERROR: $*"; exit 1; }
 # One restore point at a time: a scheduled run must not race a manual backup or
 # drill. The lock lives with the restore points and is released when the script
 # that took it exits.
-LOCK_FILE=${LOCK_FILE:-$BACKUP_DIR/.ifty-backup.lock}
+LOCK_FILE=${LOCK_FILE:-$BACKUP_DIR/.pbuddy-backup.lock}
 
 take_lock() {
   command -v flock >/dev/null 2>&1 ||

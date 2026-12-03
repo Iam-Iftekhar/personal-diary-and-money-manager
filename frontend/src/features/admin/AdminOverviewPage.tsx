@@ -116,7 +116,7 @@ export function AdminOverviewPage() {
           <HealthRow label="Audit rows" value={String(health.audit_events)} />
         </dl>
 
-        <div className="mt-6 border-l-2 border-ochre bg-surface px-4 py-3">
+        <div className="mt-6 glass-card px-4 py-3">
           <p className="eyebrow">Last backup</p>
           {backup.recorded_at ? (
             <>
@@ -139,7 +139,7 @@ export function AdminOverviewPage() {
           </p>
         </div>
 
-        <div className="mt-4 border-l-2 border-ochre bg-surface px-4 py-3">
+        <div className="mt-4 glass-card px-4 py-3">
           <p className="eyebrow">Last restore drill</p>
           {drill.run_at ? (
             <>

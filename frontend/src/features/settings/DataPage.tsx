@@ -105,7 +105,7 @@ export function DataPage() {
         </p>
 
         {job ? (
-          <div className="mt-4 border-l-2 border-ochre bg-surface px-4 py-3">
+          <div className="mt-4 glass-card px-4 py-3">
             <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
               {job.status === 'ready'
                 ? 'Ready to download'

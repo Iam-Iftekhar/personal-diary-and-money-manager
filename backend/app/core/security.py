@@ -30,7 +30,7 @@ _hasher = PasswordHasher()
 
 # Verified against when the address is unknown so the response time does not
 # reveal whether an account exists.
-_DUMMY_HASH = _hasher.hash("ifty-dummy-password-for-timing-only")
+_DUMMY_HASH = _hasher.hash("pbuddy-dummy-password-for-timing-only")
 
 TOTP_STEP_SECONDS = 30
 TOTP_DIGITS = 6
@@ -99,6 +99,8 @@ def _aead() -> AESGCM:
     key = HKDF(
         algorithm=hashes.SHA256(),
         length=32,
+        # Frozen on purpose: a salt change would make already-enrolled TOTP
+        # seeds undecryptable, so it keeps its original value.
         salt=b"ifty.mfa.v1",
         info=b"totp-secret",
     ).derive(secret)
