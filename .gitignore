@@ -9,6 +9,7 @@ __pycache__/
 
 # Local configuration and secrets
 .env
+.env.bak-*
 .env.local
 
 # Runtime data
@@ -23,3 +24,4 @@ dist/
 .idea/
 .vscode/
 .DS_Store
+.neon

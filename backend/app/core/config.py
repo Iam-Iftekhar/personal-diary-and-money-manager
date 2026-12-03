@@ -14,6 +14,24 @@ from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 MIN_SECRET_LENGTH = 32
+PSYCOPG_SCHEME = "postgresql+psycopg://"
+
+
+def psycopg_url(value: str) -> str:
+    """Pin psycopg 3 as the driver of a plain ``postgresql://`` URL.
+
+    Neon and most managed hosts hand out the plain scheme, which SQLAlchemy
+    resolves to psycopg 3 today; the driver is spelled out so a SQLAlchemy
+    upgrade cannot quietly switch it to psycopg2, which is not installed here.
+    """
+    if value.startswith(PSYCOPG_SCHEME):
+        return value
+    if value.startswith("postgresql://"):
+        return PSYCOPG_SCHEME + value[len("postgresql://") :]
+    raise ValueError(
+        "DATABASE_URL must be a PostgreSQL URL (postgresql+psycopg://…); "
+        "SQLite is not a supported target"
+    )
 
 
 class Settings(BaseSettings):
@@ -73,12 +91,7 @@ class Settings(BaseSettings):
     @field_validator("database_url")
     @classmethod
     def _postgres_only(cls, value: str) -> str:
-        if not value.startswith(("postgresql+psycopg://", "postgresql://")):
-            raise ValueError(
-                "DATABASE_URL must be a PostgreSQL URL (postgresql+psycopg://…); "
-                "SQLite is not a supported target"
-            )
-        return value
+        return psycopg_url(value)
 
     @property
     def is_production(self) -> bool:
